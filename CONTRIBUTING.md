@@ -6,6 +6,8 @@ Only change your own file. Be kind and keep contributions appropriate for class.
 ## Before class
 
 You need Git, an eligible GitHub account, and working GitHub authentication.
+Accept your teacher's collaborator invitation before pushing. Everyone uses the
+same repository, so work only on your own branch, never directly on `main`.
 Confirm Git is installed:
 
 ```sh
@@ -17,13 +19,10 @@ credential manager or another supported method from
 [GitHub's authentication guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github).
 Never paste a token into a file, command shared with class, or pull request.
 
-## 1. Fork and clone
-
-On https://github.com/omkarmore83/dj100-2026, click **Fork > Create fork**.
-Clone **your fork**, replacing `YOUR-GITHUB-USERNAME` below:
+## 1. Clone the class repository
 
 ```sh
-git clone https://github.com/YOUR-GITHUB-USERNAME/dj100-2026.git
+git clone https://github.com/omkarmore83/dj100-2026.git
 cd dj100-2026
 ```
 
@@ -54,8 +53,12 @@ Ask your teacher for help if you cannot confirm a private commit email.
 
 ## 3. Make a branch and file
 
+Replace `YOUR-NICKNAME` in the branch name and filename with your unique
+classroom nickname. Use only lowercase letters, numbers, and hyphens.
+
 ```sh
-git switch -c first-checkin
+git branch check-in/YOUR-NICKNAME
+git checkout check-in/YOUR-NICKNAME
 ```
 
 In your editor, copy `templates/check-in.md` to
@@ -82,16 +85,17 @@ you see personal information or another person's changes.
 ## 5. Push and open a pull request
 
 ```sh
-git push -u origin first-checkin
+git push -u origin check-in/YOUR-NICKNAME
 ```
 
-A commit saves locally; a push uploads commits to GitHub. `origin` is your fork.
+A commit saves locally; a push uploads commits to GitHub. `origin` is the class
+repository, and this command pushes only your branch, not `main`.
 
-Open https://github.com/omkarmore83/dj100-2026/pulls and select
-**New pull request > compare across forks**. Choose:
+Open https://github.com/omkarmore83/dj100-2026/pulls and select **New pull
+request**. Choose:
 
-- **Base:** `omkarmore83/dj100-2026`, branch `main`.
-- **Head:** your fork, branch `first-checkin`.
+- **Base:** `main` in `omkarmore83/dj100-2026`.
+- **Compare:** your `check-in/YOUR-NICKNAME` branch in the same repository.
 
 Review the diff and create the PR with the title `First check-in: YOUR-NICKNAME`.
 Your teacher will review and merge it.
@@ -105,9 +109,8 @@ Your existing PR updates automatically; do not open another PR for that fix.
 ## Troubleshooting
 
 - **Permission denied on push:** Check `git remote -v`. `origin` should point
-  to your fork, not the class repo. Confirm authentication with your teacher.
-- **`git switch` is unavailable:** Your Git version may be old. Ask your teacher
-  to help update Git, or use `git checkout -b first-checkin`.
+  to the class repo. Confirm you accepted the invitation using the same account
+  you use for Git authentication.
 - **Nothing to commit:** Save your file in the editor and check `git status`.
 - **Merge conflict or rejected push:** Ask your teacher. Do not force-push.
 

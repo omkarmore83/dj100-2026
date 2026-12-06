@@ -13,31 +13,58 @@ for a first class; use the terminal route when Git and authentication are ready.
   GitHub generally requires age 13 or older; local requirements may be higher.
   Never ask students to misstate their age or share an account/password.
 - Review public-repository implications with students and guardians as appropriate.
-  Usernames, profiles, commits, PRs, comments, and fork contents may be public.
+  Usernames, profiles, commits, PRs, comments, and student branches are public.
   Use classroom nicknames, but do not promise anonymity.
 - Have students choose unique nicknames without collecting personal details in
-  this repository. Check existing filenames to avoid collisions.
-- Try the full fork-to-PR exercise with an eligible test participant. Check school
-  network access to GitHub and browser sign-in before the lesson.
+  this repository. Check existing branches and filenames to avoid collisions.
+- Protect `main` before inviting students. Test the branch-to-PR exercise with
+  an eligible account that has collaborator access but is not a repository
+  admin. Check school network access and browser sign-in before the lesson.
 - For the terminal route, prepare Git, authentication, and private noreply commit
   email settings in advance. Do not collect students' credentials.
-- Keep students as fork contributors; they do not need collaborator/write access
-  to the class repository. Keep the instructor as the merger.
+
+### Protect `main` and invite students
+
+1. In the class repository, open **Settings > Rulesets > New ruleset > New
+   branch ruleset**. Name it `Protect classroom main`, set enforcement to
+   **Active**, and target only `main` (choose **Include default branch** if
+   `main` is the default).
+2. Turn on **Restrict updates**, **Require a pull request before merging**,
+   **Restrict deletions**, and **Block force pushes**. On the bypass list, add
+   **Repository administrators** and set their bypass to **For pull requests
+   only**. Do not add the write role. This lets the instructor merge through a
+   PR while students can push branches but cannot update or merge into `main`.
+3. Under **Settings > Collaborators**, select **Add people** and invite the
+   test account first. Once the invitation is accepted, confirm that the test
+   collaborator can push a `check-in/...`
+   branch and open a PR, but cannot push to `main` or merge the PR. Confirm
+   that the instructor can merge it. If the protections aren't working, don't
+   grant student write access yet; use the offline exercise.
+4. Once the test passes, invite each eligible student's GitHub username.
+   Students must accept the invitation with the same account they use for
+   the exercise. Do not list usernames in the repository.
+
+The branch names are a convention, not separate permissions. Collaborators
+can also edit unprotected branches other than their own, so invite only
+expected participants and remove their write access when the exercise is over.
+
+See GitHub's guides to [creating rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
+and [inviting collaborators](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/inviting-collaborators-to-a-personal-repository).
 
 ## Suggested lesson
 
 | Time | Activity |
 | --- | --- |
 | 0-5 min | Explain public sharing, nicknames, and the goal. |
-| 5-12 min | Demonstrate repo, commit, branch, fork, PR, and merge. |
+| 5-12 min | Demonstrate repo, clone, commit, branch, PR, and merge. |
 | 12-17 min | Model creating one check-in and inspecting its diff. |
 | 17-35 min | Students follow the README or terminal exercise. |
 | 35-45 min | Review PRs, request one small correction if useful, and merge. |
 | 45-60 min | Discuss the history and try the optional second contribution. |
 
 Use an analogy: a commit is a labeled save point; a pull request is asking to
-include your work in the shared project. A fork belongs to the student; a branch
-is a separate line of work within a repo.
+include your work in the shared project. A clone is a local copy; a branch is
+a separate line of work within the same repo.
 
 ## Review each pull request
 
